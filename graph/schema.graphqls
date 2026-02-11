@@ -1,0 +1,12 @@
+type User{
+    id :Int!
+	Name:     String
+	Email:    String
+	Age   :   Int
+	IsDeleted: Int
+}
+
+type Query{
+  users:[User!]!,
+  user(id:Int!):User!
+}
