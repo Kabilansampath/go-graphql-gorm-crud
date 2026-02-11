@@ -3,10 +3,29 @@ type User{
 	Name:     String
 	Email:    String
 	Age   :   Int
-	IsDeleted: Int
+	IsDeleted: Int!
 }
 
 type Query{
   users:[User!]!,
   user(id:Int!):User!
+}
+
+input newUser{
+	Name:     String!
+	Email:    String!
+	Age   :   Int!
+}
+
+input updateUser{
+	id :Int!
+	Name:     String
+	Email:    String
+	Age   :   Int
+	IsDeleted:Int
+}
+
+type Mutation{
+	createUser(input:newUser!):User
+	updateUser(input:updateUser!):User
 }

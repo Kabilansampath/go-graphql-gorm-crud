@@ -11,6 +11,24 @@ import (
 	"go-graphql-gorm-crud/models"
 )
 
+// CreateUser is the resolver for the createUser field.
+func (r *mutationResolver) CreateUser(ctx context.Context, input model.NewUser) (*model.User, error) {
+	result, err := models.CreateUser(input, r.DB)
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// UpdateUser is the resolver for the updateUser field.
+func (r *mutationResolver) UpdateUser(ctx context.Context, input model.UpdateUser) (*model.User, error) {
+	result, err := models.UpdateUser(input, r.DB)
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // Users is the resolver for the users field.
 func (r *queryResolver) Users(ctx context.Context) ([]*model.User, error) {
 	userlist, err := models.UsersList(r.DB)
@@ -29,7 +47,11 @@ func (r *queryResolver) User(ctx context.Context, id int32) (*model.User, error)
 	return result, nil
 }
 
+// Mutation returns MutationResolver implementation.
+func (r *Resolver) Mutation() MutationResolver { return &mutationResolver{r} }
+
 // Query returns QueryResolver implementation.
 func (r *Resolver) Query() QueryResolver { return &queryResolver{r} }
 
+type mutationResolver struct{ *Resolver }
 type queryResolver struct{ *Resolver }

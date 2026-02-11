@@ -2,10 +2,27 @@
 
 package model
 
+type Mutation struct {
+}
+
 type Query struct {
 }
 
 type User struct {
+	ID        int32   `json:"id"`
+	Name      *string `json:"Name,omitempty"`
+	Email     *string `json:"Email,omitempty"`
+	Age       *int32  `json:"Age,omitempty"`
+	IsDeleted int32   `json:"IsDeleted"`
+}
+
+type NewUser struct {
+	Name  string `json:"Name"`
+	Email string `json:"Email"`
+	Age   int32  `json:"Age"`
+}
+
+type UpdateUser struct {
 	ID        int32   `json:"id"`
 	Name      *string `json:"Name,omitempty"`
 	Email     *string `json:"Email,omitempty"`
